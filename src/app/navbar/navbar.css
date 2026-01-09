@@ -1,0 +1,154 @@
+.navbar {
+  background: linear-gradient(90deg, rgba(15, 18, 32, 0.95), rgba(11, 13, 20, 0.95));
+  border-bottom: 1px solid rgba(124, 247, 255, 0.1);
+  padding: 12px 0;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+}
+
+.navbar-container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 28px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.navbar-brand {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--accent-a);
+  text-decoration: none;
+  letter-spacing: 0.5px;
+  transition: color 0.2s;
+}
+
+.navbar-brand:hover {
+  color: var(--accent-c);
+}
+
+.navbar-actions {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.btn-favoris,
+.btn-sign-in,
+.btn-sign-up {
+  padding: 8px 16px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition: all 0.2s;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  position: relative;
+}
+
+.heart-icon {
+  font-size: 1.2rem;
+}
+
+.btn-favoris {
+  color: #ff6b8a;
+  border: 1px solid rgba(255, 107, 138, 0.3);
+  background: rgba(255, 107, 138, 0.05);
+}
+
+.btn-favoris:hover {
+  background: rgba(255, 107, 138, 0.15);
+  border-color: rgba(255, 107, 138, 0.6);
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  height: 24px;
+  padding: 0 6px;
+  background: #ff6b8a;
+  color: white;
+  border-radius: 12px;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.btn-sign-in {
+  color: var(--accent-a);
+  border: 1px solid rgba(124, 247, 255, 0.3);
+  background: transparent;
+}
+
+.btn-sign-in:hover {
+  background: rgba(124, 247, 255, 0.1);
+  border-color: rgba(124, 247, 255, 0.6);
+}
+
+.btn-sign-up {
+  background: linear-gradient(90deg, var(--accent-b), var(--accent-c));
+  color: #041018;
+  border: none;
+}
+
+.btn-sign-up:hover {
+  box-shadow: 0 6px 20px rgba(123, 97, 255, 0.3);
+  transform: translateY(-2px);
+}
+
+.user-greeting {
+  color: var(--accent-a);
+  font-size: 0.9rem;
+  margin-right: 8px;
+  font-weight: 500;
+}
+
+.btn-sign-out {
+  padding: 8px 16px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition: all 0.2s;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  
+  /* Style spécifique rouge/orange pour la déconnexion */
+  color: #ff8e6b;
+  border: 1px solid rgba(255, 142, 107, 0.3);
+  background: transparent;
+}
+
+.btn-sign-out:hover {
+  background: rgba(255, 142, 107, 0.1);
+  border-color: rgba(255, 142, 107, 0.6);
+}
+
+@media (max-width: 768px) {
+  .navbar-container {
+    padding: 0 16px;
+  }
+
+  .navbar-brand {
+    font-size: 1.2rem;
+  }
+
+  .btn-favoris,
+  .btn-sign-in,
+  .btn-sign-up {
+    padding: 6px 12px;
+    font-size: 0.85rem;
+  }
+
+  .navbar-actions {
+    gap: 8px;
+  }
+}

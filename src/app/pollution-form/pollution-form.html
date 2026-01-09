@@ -1,0 +1,78 @@
+<form [formGroup]="form" (ngSubmit)="submitDeclaration()" class="form" novalidate aria-labelledby="form-title">
+  <h2 id="form-title" class="visually-hidden">{{ isEditMode ? 'Formulaire de modification' : 'Formulaire de déclaration de pollution' }}</h2>
+
+  <div class="row">
+    <label for="titre">Titre *</label>
+    <input id="titre" formControlName="titre" aria-required="true" [attr.aria-invalid]="formControls['titre'].invalid && (formControls['titre'].touched || formControls['titre'].dirty)"/>
+    @if (formControls['titre'].touched && formControls['titre'].invalid) {
+      <div class="error" role="alert">Titre requis.</div>
+    }
+  </div>
+
+  <div class="row">
+    <label for="type">Type *</label>
+    <select id="type" formControlName="type" aria-required="true" [attr.aria-invalid]="formControls['type'].invalid && (formControls['type'].touched || formControls['type'].dirty)">
+      <option value="">-- choisir --</option>
+      @for (t of types; track t) {
+        <option [value]="t">{{ t }}</option>
+      }
+    </select>
+    @if (formControls['type'].touched && formControls['type'].invalid) {
+      <div class="error" role="alert">Type requis.</div>
+    }
+  </div>
+
+  <div class="row">
+    <label for="description">Description *</label>
+    <textarea id="description" formControlName="description" rows="4" aria-required="true"></textarea>
+    @if (formControls['description'].touched && formControls['description'].invalid) {
+      <div class="error" role="alert">Description requise.</div>
+    }
+  </div>
+
+  <div class="row">
+    <label for="dateObservation">Date d'observation *</label>
+    <input id="dateObservation" type="date" formControlName="dateObservation" aria-required="true" [attr.max]="today"/>
+    @if (formControls['dateObservation'].touched && formControls['dateObservation'].invalid) {
+      <div class="error" role="alert">Date requise ou invalide.</div>
+    }
+  </div>
+
+  <div class="row">
+    <label for="lieu">Lieu *</label>
+    <input id="lieu" formControlName="lieu" aria-required="true"/>
+    @if (formControls['lieu'].touched && formControls['lieu'].invalid) {
+      <div class="error" role="alert">Lieu requis.</div>
+    }
+  </div>
+
+  <div class="row two-cols">
+    <div>
+      <label for="latitude">Latitude *</label>
+      <input id="latitude" formControlName="latitude" inputmode="decimal" aria-required="true" [attr.aria-invalid]="formControls['latitude'].invalid && (formControls['latitude'].touched || formControls['latitude'].dirty)"/>
+      @if (formControls['latitude'].touched && formControls['latitude'].invalid) {
+        <div class="error" role="alert">Latitude invalide (‑90 à 90).</div>
+      }
+    </div>
+    <div>
+      <label for="longitude">Longitude *</label>
+      <input id="longitude" formControlName="longitude" inputmode="decimal" aria-required="true" [attr.aria-invalid]="formControls['longitude'].invalid && (formControls['longitude'].touched || formControls['longitude'].dirty)"/>
+      @if (formControls['longitude'].touched && formControls['longitude'].invalid) {
+        <div class="error" role="alert">Longitude invalide (‑180 à 180).</div>
+      }
+    </div>
+  </div>
+
+  <div class="row">
+    <label for="photoUrl">Photo (URL)</label>
+    <input id="photoUrl" formControlName="photoUrl" placeholder="https://..." aria-describedby="photo-help"/>
+    <div id="photo-help" class="muted">Optionnel — fournissez une URL publique pour afficher la photo.</div>
+  </div>
+
+  <div class="actions">
+    <button type="submit" [disabled]="form.invalid" [title]="isEditMode ? 'Modifier' : 'Déclarer'" aria-disabled="{{form.invalid}}">
+      {{ isEditMode ? 'Modifier' : 'Déclarer' }}
+    </button>
+    <button type="button" class="go-form-btn" (click)="onGoToList()">Retour à la liste</button>
+  </div>
+</form>

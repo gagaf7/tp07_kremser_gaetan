@@ -1,0 +1,60 @@
+<div class="accueil-header">
+  <h1>Bienvenue sur Captain Miasm</h1>
+  <p>Découvrez les signalements de pollution autour de vous.</p>
+  <div class="header-actions">
+    <a routerLink="/pollutions/new" class="go-form-btn">Déclarer une pollution</a>
+    <a routerLink="/favoris" class="go-favoris-btn">Mes favoris</a>
+  </div>
+</div>
+
+<div class="pollution-list">
+  @if (loading$ | async) {
+    <div>Chargement...</div>
+  }
+  @if (error) {
+    <div class="error">{{ error }}</div>
+  }
+  @if (pollutions$ | async; as pollutions) {
+    @for (pollution of pollutions; track $index) {
+      <div class="pollution-card">
+        @if (pollution.id) {
+          <a [routerLink]="['/pollutions', pollution.id]" class="card-link">
+            @if (pollution.photoUrl) {
+              <img [src]="pollution.photoUrl" alt="Photo pollution" class="pollution-photo"/>
+            }
+            <div class="pollution-info">
+              <h2>{{ pollution.titre }}</h2>
+              <p><strong>Type :</strong> {{ pollution.type }}</p>
+              <p><strong>Lieu :</strong> {{ pollution.lieu }}</p>
+              <p><strong>Date :</strong> {{ pollution.dateObservation | date:'mediumDate' }}</p>
+            </div>
+          </a>
+          <button 
+            class="favorite-btn" 
+            [class.active]="isFavorite(pollution.id)"
+            (click)="toggleFavorite(pollution)"
+            [title]="isFavorite(pollution.id) ? 'Retirer des favoris' : 'Ajouter aux favoris'"
+          >
+            @if (isFavorite(pollution.id)) {
+              <span class="heart-icon filled">♥</span>
+            } @else {
+              <span class="heart-icon">♡</span>
+            }
+          </button>
+        } @else {
+          <div class="card-link">
+            @if (pollution.photoUrl) {
+              <img [src]="pollution.photoUrl" alt="Photo pollution" class="pollution-photo"/>
+            }
+            <div class="pollution-info">
+              <h2>{{ pollution.titre }}</h2>
+              <p><strong>Type :</strong> {{ pollution.type }}</p>
+              <p><strong>Lieu :</strong> {{ pollution.lieu }}</p>
+              <p><strong>Date :</strong> {{ pollution.dateObservation | date:'mediumDate' }}</p>
+            </div>
+          </div>
+        }
+      </div>
+    }
+  }
+</div>          

@@ -1,0 +1,204 @@
+.form {
+  max-width: 800px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 18px;
+  border-radius: 12px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.018), rgba(255, 255, 255, 0.01));
+  border: 1px solid transparent;
+  box-shadow: 0 10px 30px rgba(3, 6, 18, 0.6), 0 1px 0 rgba(255, 255, 255, 0.02);
+  position: relative;
+  overflow: hidden;
+}
+
+/* neon border accent */
+.form::after {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  background: linear-gradient(120deg, rgba(124, 247, 255, 0.06), rgba(123, 97, 255, 0.06));
+  filter: blur(18px);
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* rows */
+.row {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  z-index: 1;
+}
+
+.row.two-cols {
+  display: flex;
+  gap: 12px;
+}
+
+.row.two-cols>div {
+  flex: 1;
+}
+
+/* labels */
+label {
+  font-size: 0.85rem;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.9px;
+  font-weight: 700;
+}
+
+/* inputs / textarea / select */
+input,
+textarea,
+select {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.01), rgba(255, 255, 255, 0.00));
+  color: var(--text);
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  padding: 10px 12px;
+  border-radius: 10px;
+  outline: none;
+  transition: box-shadow .12s ease, border-color .12s ease, transform .06s;
+  z-index: 1;
+  font-size: 0.95rem;
+}
+
+/* amélioration du select pour thème sombre et flèche personnalisée */
+select {
+  /* conserve le style des inputs mais force l'apparence custom */
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  background-color: rgba(11,13,20,0.6); /* dark background for the control */
+  background-image:
+    linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.00)),
+    /* flèche SVG + gradient overlay à droite */
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath fill='%237cf7ff' d='M7 9L0 0h14z'/%3E%3C/svg%3E") no-repeat calc(100% - 12px) center;
+  background-size: auto 60%, 14px 9px;
+  color: var(--text);
+  padding:10px 40px 10px 12px;
+  border-radius:10px;
+  border:1px solid rgba(255,255,255,0.04);
+  cursor:pointer;
+  transition: box-shadow .12s ease, border-color .12s ease;
+}
+
+/* hide builtin arrow on IE/Edge */
+select::-ms-expand { display: none; }
+
+/* dropdown options appearance (works in most modern browsers) */
+select option {
+  background: linear-gradient(180deg, #0b0d14, #0f1118);
+  color: var(--text);
+  padding:6px 8px;
+}
+
+/* highlighted/selected option styling where supported */
+select option:checked,
+select option:checked:focus,
+select option:hover {
+  background: linear-gradient(90deg, rgba(123,97,255,0.14), rgba(124,247,255,0.06));
+  color: #041018;
+}
+
+/* focus style for the select control itself */
+select:focus {
+  border-color: rgba(124,247,255,0.44);
+  box-shadow: 0 10px 30px rgba(124,247,255,0.06), 0 0 24px rgba(123,97,255,0.06);
+  outline: none;
+}
+
+/* fallback for browsers that don't render embedded SVG correctly */
+@supports not (background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'/%3E")) {
+  select {
+    background-image: none;
+    padding-right: 28px;
+  }
+}
+
+/* placeholder muted */
+input::placeholder,
+textarea::placeholder {
+  color: rgba(158, 179, 200, 0.18);
+}
+
+/* focus */
+input:focus,
+textarea:focus,
+select:focus {
+  border-color: rgba(124, 247, 255, 0.38);
+  box-shadow: 0 8px 28px rgba(124, 247, 255, 0.06), 0 0 24px rgba(123, 97, 255, 0.06);
+  transform: translateY(-2px);
+}
+
+/* focus / hover pour le select */
+select:focus {
+  border-color: rgba(124,247,255,0.44);
+  box-shadow: 0 10px 30px rgba(124,247,255,0.06), 0 0 24px rgba(123,97,255,0.06);
+  transform: translateY(-2px);
+}
+
+/* error */
+.error {
+  color: #ff6b8a;
+  font-size: 0.82rem;
+  margin-top: 4px;
+}
+
+/* actions button */
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  z-index: 1;
+}
+
+button[type="submit"] {
+  background: linear-gradient(90deg, var(--accent-b), var(--accent-c));
+  color: #03121a;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 12px 40px rgba(123, 97, 255, 0.14), 0 0 36px rgba(124, 247, 255, 0.06);
+  transition: transform .12s ease, box-shadow .12s ease;
+}
+
+button[type="submit"]:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 56px rgba(123, 97, 255, 0.20);
+}
+
+button[type="submit"]:active {
+  transform: translateY(-1px);
+}
+
+/* small screens */
+@media (max-width: 600px) {
+  .row.two-cols {
+    flex-direction: column;
+  }
+
+  .form {
+    padding: 12px;
+  }
+}
+
+.go-form-btn {
+  background: #1976d2;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  padding: 0.7rem 1.5rem;
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: background 0.2s;
+  margin-top: 1rem;
+}
+
+.go-form-btn:hover {
+  background: #125ea2;
+}
+
